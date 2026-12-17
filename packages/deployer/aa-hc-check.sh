@@ -11,6 +11,15 @@ echo "HC_HELPER_ADDR=$HC_HELPER_ADDR"
 echo "OC_HYBRID_ACCOUNT=$OC_HYBRID_ACCOUNT"
 echo "TEST_HYBRID=$TEST_HYBRID"
 
+# Workaround for inconsistent .env names
+if [ -n "$CLIENT_PRIVKEY" ] && [ -z "${CLIENT_PRIVATE_KEY}" ]; then
+  echo "NOTE: Using CLIENT_PRIVKEY for CLIENT_PRIVATE_KEY"
+  CLIENT_PRIVATE_KEY=${CLIENT_PRIVKEY}
+elif [ -n "$CLIENT_PRIVKEY" ] && [ -n "${CLIENT_PRIVATE_KEY}" ] && [ $CLIENT_PRIVKEY != $CLIENT_PRIVATE_KEY ]; then
+  echo "ERROR: conflicting client private keys"
+  exit 2
+fi
+
 echo
 echo "***Checking Client account***"
 echo -n "Owner: "
@@ -90,12 +99,13 @@ echo "*** Checking Bundler ***"
 
 echo
 echo "Testing gas estimation (non-HC):"
+
 python aa_client.py \
   -v \
   --estimate-only \
   --bundler-rpc $BUNDLER_RPC \
   --eth-rpc $NODE_HTTP \
-  --private-key $CLIENT_PRIVKEY \
+  --private-key $CLIENT_PRIVATE_KEY \
   --account  $CLIENT_ADDR \
   --target $TEST_HYBRID \
   --calldata $CD_no_hc \

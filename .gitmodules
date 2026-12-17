@@ -17,3 +17,6 @@
 	path = packages/contracts/v0_7/lib/account-abstraction
 	url = https://github.com/eth-infinitism/account-abstraction
 	branch = releases/v0.7
+[submodule "packages/contracts/v0_7/lib/openzeppelin-contracts"]
+	path = packages/contracts/v0_7/lib/openzeppelin-contracts
+	url = https://github.com/OpenZeppelin/openzeppelin-contracts

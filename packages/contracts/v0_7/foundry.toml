@@ -27,6 +27,9 @@ remappings = [
     '@account-abstraction/=lib/account-abstraction/contracts/'
 ]
 
+[rpc_endpoints]
+boba_sepolia = "https://sepolia.boba.network"
+
 [etherscan]
 boba_sepolia = {key = "verifyContract", chain = 28882, url = "https://api.routescan.io/v2/network/testnet/evm/28882/etherscan" }
 boba_mainnet = {key = "verifyContract", chain = 288, url = "https://api.routescan.io/v2/network/mainnet/evm/288/etherscan" }

@@ -24,7 +24,7 @@ interface IHCHelper {
   *  has execute, eth handling methods
   *  has a single signer that can send requests through the entryPoint.
   */
-/// @custom:oz-upgrades-from HybridAccount023
+/// @custom:oz-upgrades-from HybridAccount050
 contract HybridAccount is BaseAccount, TokenCallbackHandler, UUPSUpgradeable, Initializable {
     mapping(address=>bool) public PermittedCallers;
 
@@ -36,9 +36,10 @@ contract HybridAccount is BaseAccount, TokenCallbackHandler, UUPSUpgradeable, In
     address public immutable _helperAddr;
 
     event HybridAccountInitialized(IEntryPoint indexed entryPoint, address indexed owner);
+    event OwnershipTransferred(address indexed previousOwner, address indexed newOwner);
 
     // Vesion identifier
-    string public constant version = "0.5.0";
+    string public constant version = "0.5.1";
 
     modifier onlyOwner() {
         _onlyOwner();
@@ -192,5 +193,14 @@ contract HybridAccount is BaseAccount, TokenCallbackHandler, UUPSUpgradeable, In
         IHCHelper HC = IHCHelper(_helperAddr);
         bool success = HC.SelfRegister(url);
         require(success, "URL registration was not successful");
+    }
+
+    // Support ownership transfer. A future version could move to using OZ OwnableUpgradeable
+    // but the currently deployed contract has its own 'owner' variable.
+    function transferOwnership(address newOwner) public onlyOwner {
+        require(newOwner != address(0), "New owner is the zero address");
+        address oldOwner = owner;
+        owner = newOwner;
+        emit OwnershipTransferred(oldOwner, newOwner);
     }
 }
