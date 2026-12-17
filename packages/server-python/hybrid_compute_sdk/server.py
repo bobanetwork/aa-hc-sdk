@@ -4,8 +4,11 @@ from web3 import Web3
 from eth_abi import abi as ethabi
 import eth_account
 from jsonrpclib.SimpleJSONRPCServer import SimpleJSONRPCServer, SimpleJSONRPCRequestHandler
+from jsonrpclib import config
 from pathlib import Path
 import importlib
+
+config.use_jsonclass = False
 
 class RequestHandler(SimpleJSONRPCRequestHandler):
     rpc_paths = ('/', '/hc')

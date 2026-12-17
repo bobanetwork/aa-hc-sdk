@@ -153,6 +153,8 @@ With that settled, we have successfuly implemented a function, which can receive
 With the offchain handler created, the next step is to set up a server to run it. In this example, we will create a simple JSON-RPC server using the jsonrpclib library:
 ```python
 from jsonrpclib.SimpleJSONRPCServer import SimpleJSONRPCServer, SimpleJSONRPCRequestHandler
+from jsonrpclib import config
+config.use_jsonclass = False
 
 def selector(name):
     nameHash = Web3.to_hex(Web3.keccak(text=name))
